@@ -6,7 +6,7 @@
  * füllt (index.html, ansagenSpeichern). Er bleibt bei neuen Versionen erhalten.
  * Bei einer neuen Version VERSION erhöhen – dann wird alles neu geladen.
  */
-const VERSION = '5.8.0';
+const VERSION = '5.8.1';
 const CACHE = 'kirmes-kiosk-' + VERSION;
 const DATEIEN = [
   './',
@@ -96,6 +96,30 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(namen => Promise.all(namen.filter(n => n.startsWith('kirmes-kiosk-') && n !== CACHE).map(n => caches.delete(n))))
     .then(() => self.clients.claim()));
 });
+// Neueste Fassung aus dem Netz; aus dem Speicher, wenn das Netz fehlt, einen Fehler meldet oder nach 4 s nicht
+// antwortet (WLAN ohne Internet). Danach 30 s lang gleich aus dem Speicher, damit der Start nicht mehrmals wartet.
+let lahmBis = 0;
+async function netzZuerst(anfrage) {
+  const gespeichert = async () => await caches.match(anfrage, { ignoreSearch: true })
+    || (anfrage.mode === 'navigate' ? caches.match('index.html') : undefined);
+  const netz = fetch(anfrage).then(antwort => {
+    if (antwort.ok) { const kopie = antwort.clone(); caches.open(CACHE).then(c => c.put(anfrage, kopie)); }
+    return antwort;
+  });
+  netz.catch(() => {});
+  const zeit = new Promise(r => setTimeout(r, Date.now() < lahmBis ? 0 : 4000)).then(async () => {
+    const r = await gespeichert();
+    if (!r) return netz;   // nicht gespeichert: doch auf das Netz warten
+    lahmBis = Date.now() + 30000;
+    return r;
+  });
+  try {
+    const antwort = await Promise.race([netz, zeit]);
+    return antwort.ok ? antwort : (await gespeichert()) || antwort;
+  } catch (e) {
+    return (await gespeichert()) || Response.error();
+  }
+}
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
@@ -107,9 +131,6 @@ self.addEventListener('fetch', e => {
       return antwort;
     })));
   } else {
-    e.respondWith(fetch(e.request).then(antwort => {
-      if (antwort.ok) { const kopie = antwort.clone(); caches.open(CACHE).then(c => c.put(e.request, kopie)); }
-      return antwort;
-    }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
+    e.respondWith(netzZuerst(e.request));
   }
 });

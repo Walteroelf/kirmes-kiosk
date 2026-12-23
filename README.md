@@ -107,7 +107,7 @@ Bäckerei: *Euro und Cent kennen* (unter 1 € mit 10/20 ct, mit 50 ct, über 1 
 **Wechsel werden erklärt:** Bei jeder neuen Stufe erscheint eine Karte, die Thorsten vorliest („Neu ab hier“, bei einem neuen Thema „Neues Thema: …“ mit Lob). Neue Aufgabenarten und neues Geld (z. B. erstes Rückgeld, „Reicht das Geld?“, 2-€-Münze, 1 € = 100 Cent) werden zusätzlich **vorgemacht** („Zeig es mir“: Sachen mit Preis, das Geld fällt Stück für Stück auf den Teller, dazu die Rechnung; mit „Überspringen“ geht es ohne Vorführung gleich zur Aufgabe, „Fertig“ beendet die Vorführung jederzeit); danach folgt eine **Probeaufgabe**, die nicht zählt, mit sichtbaren Preisen. Oben in der Kopfzeile steht immer die Stufe der aktuellen Aufgabe (für die Lehrkraft; antippen = Erklärung noch einmal). In den ersten 3 Aufgaben nach einem Wechsel kommt die Hilfe schon nach dem 1. Fehlversuch. Geht es eine Stufe zurück, heißt es freundlich „Wir üben das noch ein bisschen“. Setzt die Lehrkraft eine Stufe, wird sie beim nächsten Start ebenso erklärt.
 
 Nach einer einstellbaren Zahl gelöster Aufgaben (Standard 8; gezählt werden Aufgaben mit höchstens 2 Fotos und ohne Hilfe) erscheint die Karte **„Neu ab hier“** mit Lob, und die nächste Stufe beginnt. **Wenn eine Stufe nicht klappt** (Einstellung unter *Laden & Schwierigkeit*):
-- *weitergehen, später wiederholen* (Standard): nach 12 Aufgaben ohne Aufstieg geht es zur nächsten Stufe („Das üben wir später noch einmal …“); die Stufe wird **gemerkt**.
+- *weitergehen, später wiederholen* (Standard): nach 12 Aufgaben ohne Aufstieg (bei „10 Aufgaben“ nach 14, bei „15 Aufgaben“ nach 19) geht es zur nächsten Stufe („Das üben wir später noch einmal …“); die Stufe wird **gemerkt**.
 - *eine Stufe zurück*: nach 3 schweren Aufgaben in Folge (frühere Einstellung „Eine Stufe zurück“ wird übernommen).
 - *auf der Stufe bleiben*.
 
@@ -201,6 +201,8 @@ GitHub Pages ist der Webhoster: Beim Aufruf verarbeitet GitHub wie jeder Webserv
 **Echte Fotos (von Hand):** `tests/pruefen.html` öffnen (z. B. `…/kirmes-kiosk/tests/pruefen.html`) und *Alle Testfotos prüfen* tippen oder eigene Fotos hineinziehen. Steht der richtige Betrag im Dateinamen (`12euro.jpg`), wird automatisch verglichen. Nichts wird hochgeladen. Bitte keine Fotos mit Kindern ins Repository legen.
 
 Bisher an 15 echten Spielgeld-Fotos geprüft (14 richtig, 1-mal neues Foto, auch bei warmem, kaltem und grünlichem Licht). Dazu kommt die Sammlung in `tests/fotos/` (siehe oben), auch mit Münzen auf Scheinen, sich berührenden Münzen, Schatten und Tischkanten.
+
+**Ganze App (von Hand, vor jeder neuen Version):** `python3 tests/app.py` startet Chrome ohne Fenster mit leerem Profil und spielt alle Stufen aller Läden durch (richtig und mit Fehlern). Geprüft werden auch Einstellungen, Link, Sicherung, Album, Taster, Doppeltippen, Layout auf vier Bildschirmgrößen, Start ohne Internet und die 20 Fotos (als Datei und über die Kamera). Einzelne Teile: `python3 tests/app.py bedienung daten`. Die Tests laufen nur auf localhost, weil sie den Speicher der App leeren.
 
 ## Neue Version veröffentlichen
 

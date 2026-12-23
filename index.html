@@ -537,17 +537,19 @@ dialog::backdrop { background: rgba(20, 15, 10, .55); }
 .album-kopf::after { background: linear-gradient(90deg, #f39325 0 33.3%, #ffd200 0 66.6%, #9fd3f0 0); }
 .album-inhalt { flex: 1; min-height: 0; overflow-y: auto; padding: 22px max(16px, env(safe-area-inset-left, 0px)) 16px; display: grid; gap: 14px; align-content: start; max-width: 980px; width: 100%; margin: 0 auto; }
 .album-reiter { display: flex; gap: 10px; flex-wrap: wrap; }
-.album-reiter button { border: none; border-radius: var(--r); padding: 10px 18px; font: 400 20px var(--anzeige); color: var(--dunkelblau); background: var(--flaeche); cursor: pointer; min-height: 52px; }
-.album-reiter button[aria-pressed="true"] { background: var(--f); }
+.album-reiter button { border: none; border-radius: var(--r); padding: 10px 18px; font: 400 20px var(--anzeige); color: var(--holz); background: var(--flaeche); cursor: pointer; min-height: 52px; }
+.album-reiter button[aria-pressed="true"] { background: var(--f); color: var(--dunkelblau); }
 .album-seite { --m1: var(--f); --m2: var(--f); --tint: var(--tresen); --rand: var(--linie); --strich: var(--silber);
   background: linear-gradient(180deg, var(--tint), var(--tresen) 140px); border: 2px solid var(--rand); border-top: 0; border-radius: var(--r); padding: 18px; display: grid; gap: 14px; position: relative; }
 .album-seite::before { content: ""; position: absolute; left: -2px; right: -2px; top: -10px; height: 10px; border-radius: var(--r) var(--r) 0 0; background: linear-gradient(90deg, var(--m1), var(--m2), var(--m1), var(--m2), var(--m1)); }
 .album-seite[data-m="bronze"] { --m1: #b8692a; --m2: #e6a56a; --tint: #fff6ee; --rand: #e8c4a0; --strich: #dcb48c; }
 .album-seite[data-m="silber"] { --m1: #8b96a3; --m2: #e3e9ee; --tint: #f4f7fa; --rand: #c9d2db; --strich: #b3bec9; }
 .album-seite[data-m="gold"] { --m1: #d9a400; --m2: #ffe680; --tint: #fffbe9; --rand: #ecd27a; --strich: #e6cf85; }
-:root[data-theme="dark"] .album-seite[data-m="bronze"] { --tint: #2b2118; --rand: #6b4a2c; }
-:root[data-theme="dark"] .album-seite[data-m="silber"] { --tint: #222b35; --rand: #566474; }
-:root[data-theme="dark"] .album-seite[data-m="gold"] { --tint: #2d2915; --rand: #7a6420; }
+@media (prefers-color-scheme: dark) {   /* nur ein Hauch Metallfarbe, die Schrift ist hell */
+  .album-seite[data-m="bronze"] { --tint: #4a4048; --rand: #b8804e; }
+  .album-seite[data-m="silber"] { --tint: #3f546b; --rand: #8b9cae; }
+  .album-seite[data-m="gold"] { --tint: #4d4a35; --rand: #b89a3a; }
+}
 .album-seiten { display: flex; gap: 10px; flex-wrap: wrap; }
 .album-seiten button { display: inline-flex; align-items: center; gap: 6px; border: none; border-radius: var(--r); padding: 8px 16px; font: 400 18px var(--anzeige); color: var(--dunkelblau); background: var(--flaeche); cursor: pointer; min-height: 52px; }
 .album-seiten button[data-m="bunt"] { background: var(--f); }
@@ -572,7 +574,7 @@ dialog::backdrop { background: rgba(20, 15, 10, .55); }
 .album-seite-kopf span { font: 400 19px var(--anzeige); }
 .plaetze { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .platz { display: grid; gap: 6px; justify-items: center; text-align: center; font-size: 16px; font-weight: 400; }
-.platz .rahmen { width: 100%; aspect-ratio: 1; border-radius: 14px; border: 3px dashed var(--strich, var(--silber)); display: grid; place-items: center; background: var(--himmel); color: var(--strich, var(--silber)); font: 300 34px var(--anzeige); }
+.platz .rahmen { width: 100%; aspect-ratio: 1; border-radius: 14px; border: 3px dashed var(--strich, var(--silber)); display: grid; place-items: center; background: var(--himmel); color: var(--holz-hell); font: 300 34px var(--anzeige); }
 .platz.voll .rahmen { border: none; background: none; transform: rotate(var(--dreh)); }
 .platz.voll .rahmen svg { width: 100%; height: 100%; display: block; }
 .platz.neu .rahmen { animation: plopp-gross .7s cubic-bezier(.3,1.6,.5,1) .2s both; }
@@ -920,6 +922,12 @@ body.im-spiel .nur-spiel { display: flex; }
 .teller-meldung .meldung strong { font-size: 30px; }
 .teller-meldung .meldung .symbol { width: 72px; height: 72px; }
 .teller-meldung .grossknopf { min-height: 60px; font-size: 22px; padding: 8px 30px; }
+/* Danach Schild wählen: Das Kind zählt sein Geld – die Meldung ist nur ein Streifen unten, das Geld bleibt frei */
+.ablage-feld.zaehlen { padding-bottom: 78px; }
+#zieh-teil .ablage-feld.zaehlen .teller-meldung { inset: auto 0 0 0; padding: 8px 12px; border-radius: 0 0 19px 19px; background: var(--gut-hell); }
+#zieh-teil .ablage-feld.zaehlen .teller-meldung .meldung { flex-direction: row; gap: 12px; color: var(--holz); }
+#zieh-teil .ablage-feld.zaehlen .teller-meldung .meldung .symbol { width: 40px; height: 40px; }
+#zieh-teil .ablage-feld.zaehlen .teller-meldung .meldung strong { display: inline; font-size: 22px; margin-right: 10px; }
 
 /* ===== Kopfzeile im Spiel: eine Zeile ===== */
 body.im-spiel .kopf { flex-wrap: nowrap; }
@@ -1116,7 +1124,7 @@ body.im-spiel .stufe-chip { min-width: 0; flex-shrink: 1; }
 /* ===== Wunschzettel: Höchstbetrag groß als Geld ===== */
 .budget-schein { display: grid; justify-items: center; gap: 8px; margin: 14px auto 0; padding: 12px 18px; border-radius: var(--r); background: var(--teller, #fff); border: 3px solid var(--laden-rand); width: fit-content; max-width: 100%; }
 .budget-schein .budget-geld { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; line-height: 0; }
-.budget-schein strong { font: 700 30px var(--anzeige); color: var(--holz); white-space: nowrap; }
+.budget-schein strong { font: 700 30px var(--anzeige); color: var(--dunkelblau); white-space: nowrap; }
 .budget-schein.klein { grid-auto-flow: column; align-items: center; gap: 8px; margin: 0; padding: 4px 10px; border-width: 2px; flex: none; }
 .budget-schein.klein strong { font-size: 20px; }
 
@@ -1217,7 +1225,7 @@ body.im-spiel .stufe-chip { min-width: 0; flex-shrink: 1; }
       </div>
       <div class="knopfreihe">
         <button class="grossknopf weiter" id="knopf-fertig" data-scan>Fertig</button>
-        <button class="grossknopf leise" id="knopf-leeren">Alles zurück</button>
+        <button class="grossknopf leise" id="knopf-leeren" data-scan>Alles zurück</button>
       </div>
       <p class="tipp zieh-tipp">Geld auf den Teller ziehen oder antippen · Geld auf dem Teller antippen legt es zurück</p>
     </div>
@@ -1292,7 +1300,7 @@ body.im-spiel .stufe-chip { min-width: 0; flex-shrink: 1; }
 
 <!-- Sammelalbum -->
 <div class="laden-ansicht album-ansicht" id="album-ansicht" hidden role="dialog" aria-label="Mein Album">
-  <div class="laden-kopf album-kopf"><span class="laden-titel">mein album</span><button class="rundknopf stumm-knopf" aria-pressed="false" aria-label="Ansagen ausschalten" title="Ansagen aus/an"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" fill-opacity=".15"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button></div>
+  <div class="laden-kopf album-kopf"><span class="laden-titel">Mein Album</span><button class="rundknopf stumm-knopf" aria-pressed="false" aria-label="Ansagen ausschalten" title="Ansagen aus/an"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" fill-opacity=".15"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button></div>
   <div class="album-inhalt">
     <div class="album-reiter" id="album-reiter"></div>
     <div class="pokal-zeile" id="album-pokal" hidden></div>
@@ -1495,7 +1503,7 @@ body.im-spiel .stufe-chip { min-width: 0; flex-shrink: 1; }
               <div class="lk-chips" data-key="aufstieg"><button data-wert="5">5 Aufgaben</button><button data-wert="8">8 Aufgaben</button><button data-wert="10">10 Aufgaben</button><button data-wert="15">15 Aufgaben</button></div>
             </div>
             <div class="lk-zeile wahl" data-wenn="steigern">
-              <span class="lk-text"><strong>Wenn eine Stufe nicht klappt</strong><small>Weitergehen: nach 12 Aufgaben ohne Aufstieg geht es zur nächsten Stufe; die Stufe wird gemerkt und später wiederholt. Zurück: nach 3 schweren Aufgaben in Folge.</small></span>
+              <span class="lk-text"><strong>Wenn eine Stufe nicht klappt</strong><small>Weitergehen: nach 12 Aufgaben ohne Aufstieg geht es zur nächsten Stufe (bei „10 Aufgaben“ nach 14, bei „15 Aufgaben“ nach 19); die Stufe wird gemerkt und später wiederholt. Zurück: nach 3 schweren Aufgaben in Folge.</small></span>
               <div class="lk-chips" data-key="schwierig"><button data-wert="weiter">weitergehen, später wiederholen</button><button data-wert="zurueck">eine Stufe zurück</button><button data-wert="bleiben">auf der Stufe bleiben</button></div>
             </div>
             <label class="lk-zeile">
@@ -1832,8 +1840,8 @@ body.im-spiel .stufe-chip { min-width: 0; flex-shrink: 1; }
 <script src="symbole.js"></script>
 <script>
 'use strict';
-const VERSION = '5.8.0';
-const STAND = '27.10.2026';
+const VERSION = '5.8.1';
+const STAND = '23.12.2026';
 
 // ---------------------------------------------------------------------------
 // Läden. Beträge in der Einheit des Ladens: Kirmes und Spielwaren in ganzen Euro,
@@ -2169,6 +2177,8 @@ const LAEDEN = {
             bereiche: [[100, 'bis 1 €'], [200, '1,10–2 €'], [500, '2,10–5 €'], [1000, '5,10–10 €'], [Infinity, 'über 10 €']] },
 };
 let L = LAEDEN.kirmes, PRODUKTE = L.produkte, STUFEN = L.stufen;
+// Eingaben (Name, geladene Dateien) bleiben Text, nie HTML
+const alsHtml = t => String(t ?? '').replace(/[&<>"']/g, z => `&#${z.charCodeAt(0)};`);
 const bild = p => `${L.ordner}${p.id}.svg`;
 
 // Beträge anzeigen und vorlesen (v in der Einheit des Ladens)
@@ -2227,7 +2237,7 @@ const kinder = () => speicher.lesen('kinder', null) || [{ id: 'p1', symbol: null
 const mehrereKinder = () => kinder().length > 1;
 const aktuellesKind = () => kinder().find(k => k.id === kindId) || kinder()[0];
 const kindName = k => k && k.symbol && KinderSymbole.liste[k.symbol] ? KinderSymbole.liste[k.symbol].name : 'Kind ohne Bild';
-const kindBild = (k, klasse = '') => `<span class="kind-bild ${klasse}" style="--kachel:${k && k.symbol ? KinderSymbole.liste[k.symbol].farbe : 'var(--flaeche)'}">${k && k.symbol ? KinderSymbole.liste[k.symbol].svg : '?'}</span>`;
+const kindBild = (k, klasse = '') => `<span class="kind-bild ${klasse}" style="--kachel:${k && k.symbol ? KinderSymbole.liste[k.symbol].farbe : 'var(--hellblau)'}">${k && k.symbol ? KinderSymbole.liste[k.symbol].svg : '?'}</span>`;
 kindId = (k => kinder().some(x => x.id === k) ? k : kinder()[0].id)(speicher.lesen('kind', 'p1'));
 // Speicher möglichst behalten (Safari löscht sonst nach längerer Pause; als App auf dem Home-Bildschirm ist er sicherer)
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* egal */ }
@@ -2242,8 +2252,8 @@ function ausLink() {
   if (q.has('art') && ['kaufen', 'rueckgeld', 'budget'].includes(q.get('art'))) e.art = q.get('art');
   if (q.has('anzahl')) e.anzahl = clamp(+q.get('anzahl'), 1, 5);
   if (q.has('betrag') && ['alle', 'gerade', 'ungerade'].includes(q.get('betrag'))) e.betrag = q.get('betrag');
-  if (q.has('max')) e.max = clamp(+q.get('max'), 3, 50);
-  if (q.has('bezahlt')) e.bezahlt = clamp(+q.get('bezahlt'), 5, 50);
+  if (q.has('max')) e.max = clamp(+q.get('max'), 2, 200);
+  if (q.has('bezahlt')) e.bezahlt = clamp(+q.get('bezahlt'), 5, 200);
   if (q.has('runde')) e.runde = clamp(+q.get('runde'), 1, 50);
   if (q.has('einer')) e.einer = clamp(+q.get('einer'), 0, 9);
   if (q.has('stimme') && ['thorsten', 'geraet'].includes(q.get('stimme'))) e.stimme = q.get('stimme');
@@ -2266,7 +2276,9 @@ function ladeEinstellungen(extra = {}) {
   if (E.abstieg && !speicher.lesen('einstellungen', {}).schwierig) E.schwierig = 'zurueck';   // vor 4.9: Haken „eine Stufe zurück“
   if (!LAEDEN[E.laden]) E.laden = 'kirmes';
 }
-ladeEinstellungen(ausLink());
+// Link-Einstellungen: bei mehreren Kindern erst, wenn sich das Kind auf dem Startbild ausgewählt hat
+let linkOffen = mehrereKinder() && new URLSearchParams(location.search).get('start') !== '0';
+ladeEinstellungen(linkOffen ? {} : ausLink());
 // Stufen-Fortschritt je Laden (Kirmes behält den alten Speicherplatz 'stufe')
 const stufenKey = id => id === 'kirmes' ? 'stufe' : 'stufe-' + id;
 const stufenSchluessel = () => stufenKey(E.laden);
@@ -2319,10 +2331,17 @@ function kindWechseln(id) {
   ladenSetzen(E.laden);
   if (typeof zeigeLaden === 'function') { zeigeLaden(); zeigeStumm(); }
 }
-{ // Link: st=<Kennung> (neu) oder stufe=<1–8> (bisherige Nummerierung)
+// Link: st=<Kennung> (neu) oder stufe=<1–8> (bisherige Nummerierung). Ist das Kind schon auf dieser Stufe, bleibt sein Fortschritt.
+function linkStufe() {
   const q = new URLSearchParams(location.search), i = STUFEN.findIndex(x => x.id === q.get('st'));
-  if (i >= 0) S = neuS(i + 1);
-  else if (q.has('stufe')) S = neuS(stufeIndex(L, { nr: clamp(+q.get('stufe'), 1, 8) }));
+  const nr = i >= 0 ? i + 1 : q.has('stufe') ? stufeIndex(L, { nr: clamp(+q.get('stufe'), 1, 8) }) : 0;
+  if (nr && S.nr !== nr) S = neuS(nr);
+}
+if (!linkOffen) linkStufe();
+function linkAnwenden() {
+  linkOffen = false;
+  ladeEinstellungen(ausLink()); ladenSetzen(E.laden); linkStufe();
+  speicher.schreiben(stufenSchluessel(), S); zeigeLaden(); zeigeStumm();
 }
 
 // Die für die aktuelle Aufgabe gültigen Werte (Stufe oder feste Einstellungen)
@@ -2458,11 +2477,35 @@ function neueAufgabe(wdh = true) {
     return a;
   } finally { regelnStufe = null; }
 }
+// Eigene Aufgabe: passt die Anzahl nicht zum Betrag (z. B. 5 Spielsachen für 20 €), werden es weniger Sachen
+const grenzeVon = R => R.art === 'kaufen' ? R.max : R.bezahlt - (L.cent ? 10 : 1);
+function passendeAnzahl(R) {
+  const preise = PRODUKTE.map(p => p.preis).sort((a, b) => a - b);
+  let n = R.anzahl;
+  while (n > 1 && (E.doppelt ? preise[0] * n : summeVon(preise.slice(0, n))) > grenzeVon(R)) n--;
+  return n;
+}
+// Seltene Kombinationen findet das Würfeln nicht: mit den billigsten Sachen beginnen und zufällig tauschen
+function baueWaren(R, ok) {
+  const billig = PRODUKTE.slice().sort((a, b) => a.preis - b.preis), grenze = grenzeVon(R);
+  let beste = null;
+  for (let t = 0; t < 60; t++) {
+    const w = E.doppelt ? Array(R.anzahl).fill(billig[0]) : billig.slice(0, R.anzahl);
+    for (let k = 0; k < 40; k++) {
+      const i = Math.floor(Math.random() * w.length), p = zufallAus(PRODUKTE), summe = summeVon(w.map(x => x.preis)) - w[i].preis + p.preis;
+      if (summe <= grenze && (E.doppelt || !w.includes(p))) w[i] = p;
+      if (k > 10 && ok(summeVon(w.map(x => x.preis)))) return w;
+    }
+    if (!beste || summeVon(w.map(x => x.preis)) > summeVon(beste.map(x => x.preis))) beste = w;
+  }
+  return beste;
+}
 function neueAufgabeIntern() {
   const R = regeln();
+  if (E.modus === 'fest' && R.art !== 'budget') R.anzahl = passendeAnzahl(R);
   if (['anders', 'mehrmals', 'fehlt', 'genauso'].includes(R.art)) return neueAufgabeFormat(R);
   if (R.art === 'verkaufen') return neueAufgabeVerkauf(R);
-  let beste = null;
+  let beste = null, gefundenOk = false;
   const budgetReicht = Math.random() < 0.5;
   for (let t = 0; t < 3000; t++) {
     const waren = zieheWaren(R.anzahl, E.doppelt);
@@ -2474,8 +2517,13 @@ function neueAufgabeIntern() {
     else if (R.art === 'rueckgeld') { loesung = R.bezahlt - summe; ok = loesung >= 1 && loesung <= R.max && paritaetOk(loesung, R.betrag); }
     else { loesung = summe <= R.bezahlt; ok = (budgetReicht ? summe <= R.bezahlt : summe > R.bezahlt) && summe <= R.bezahlt + R.spanne && summe >= R.bezahlt - R.spanne; }
     const kandidat = { art: R.art, waren, summe, bezahlt: R.bezahlt, loesung, regeln: R, schluessel };
-    if (ok) { beste = kandidat; break; }
+    if (ok) { beste = kandidat; gefundenOk = true; break; }
     if (!beste) beste = kandidat;
+  }
+  if (!gefundenOk && R.art !== 'budget') {
+    const ok = summe => { const v = R.art === 'kaufen' ? summe : R.bezahlt - summe; return v >= 1 && v <= R.max && paritaetOk(v, R.betrag); };
+    const waren = baueWaren(R, ok), summe = summeVon(waren.map(p => p.preis));
+    Object.assign(beste, { waren, summe, loesung: R.art === 'kaufen' ? summe : R.bezahlt - summe, schluessel: waren.map(p => p.id).sort().join() });
   }
   beste.waren.sort((a, b) => a.name.localeCompare(b.name, 'de'));
   // Wunschzettel: jede 3. Aufgabe einer Runde sucht das Kind die Sachen selbst im Laden aus
@@ -2517,6 +2565,8 @@ const SYMBOL_GUT = `<svg class="symbol" viewBox="0 0 64 64"><circle cx="32" cy="
 const SYMBOL_HM = `<svg class="symbol" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--hm)"/><path d="M24 24a8 8 0 1 1 11 7.4c-2 .9-3 2.4-3 4.6v2" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="47" r="3.6" fill="#fff"/></svg>`;
 const STERN = f => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="${f ? 'var(--senf)' : 'none'}" stroke="var(--holz)" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const meldung = (gut, titel, text, huepfen) => `<div class="meldung ${gut ? 'gut' : 'hm'}${huepfen ? ' huepfen' : ''}">${gut ? SYMBOL_GUT : SYMBOL_HM}<div><strong>${titel}</strong>${text}</div></div>`;
+// Betrag als Geldstücke: ein Schein, wenn es ihn gibt (10 €), sonst mehrere (15 € = 10 € + 5 €)
+const geldChips = v => zerlege(v, [...new Set([...L.geld, ...[5, 10, 20, 50, 100, 200].map(e => e * L.faktor)])]).map(scheinChip).join('');
 const scheinChip = w => `<span class="geldchip" title="${geldName(w)}">${KirmesGeld.bild(inCent(w), 1.8)}</span>`;
 
 // Höhe der Kopfzeile für die Aufgabe ohne Scrollen (zwei Spalten)
@@ -2568,6 +2618,16 @@ function zeigeWare() {
   }
   ware.classList.toggle('viele', liste.length >= 4);
 }
+// Nach einem falschen Tipp kurz keine weitere Antwort annehmen: ein Doppeltipp (oder Zittern) zählt nur einmal
+const DOPPELTIPP = 600;
+let tippSperre = 0;
+const zuSchnell = () => performance.now() < tippSperre;
+const falschGetippt = () => { tippSperre = performance.now() + DOPPELTIPP; };
+// Probieraufgabe: zählt nicht, Preise sichtbar, Hilfe an
+function zeigeProbe() {
+  hilfeStufe = 1; zeigeWare();
+  $('ware-titel').insertAdjacentHTML('beforeend', ' <span class="probe-marke">Probieraufgabe</span>');
+}
 function zeigeAufgabe() {
   zeigeRunde();
   versuche = 0; fehlversuche = 0; hilfeStufe = 0; fehlerArten = []; schildFehler = 0; geloest = false; analyse = null; korrigieren = false;
@@ -2577,6 +2637,8 @@ function zeigeAufgabe() {
   $('spiel').classList.toggle('wunsch', wunschOffen());   // Wunschzettel: nur die linke Karte
   $('wiederholung').hidden = !aufgabe.wiederholung;
   $('teller-meldung').hidden = true;
+  $('knopf-zum-laden').hidden = !wunschOffen() && !n;   // ohne Sachen (Lege genauso, Betrag anders, bis 1 €) kein Einkaufszettel
+  tippSperre = performance.now() + DOPPELTIPP;
   if (wunschOffen()) {
     // Wunschzettel: erst im Laden aussuchen, dann rechnen
     const k = aufgabe.regeln.anzahl;
@@ -2587,14 +2649,13 @@ function zeigeAufgabe() {
     scanNeu();
     return;
   }
-  $('knopf-zum-laden').hidden = art === 'genauso';   // „Lege genauso“ hat keinen Laden
   $('ablage-leer').textContent = art === 'genauso' ? 'Hier hinlegen' : 'Hier bezahlen';
   $('ware-titel').textContent = art === 'genauso' ? 'Lege genauso:' : aufgabe.verkauf ? (n === 1 ? 'Der Kunde kauft:' : `Der Kunde kauft (${n} Sachen):`) : art === 'anders' ? 'Lege diesen Betrag anders:' : art === 'fehlt' ? (n ? 'Das möchte ich kaufen:' : 'Wie viel fehlt bis 1 €?')
     : art === 'budget' ? `Das möchte ich kaufen (${n} Sachen):` : n === 1 ? 'Das möchte ich kaufen:' : `Das möchte ich kaufen (${n} Sachen):`;
   const bz = $('bezahlen');
   if (aufgabe.verkauf) { bz.hidden = false; bz.innerHTML = `<span class="kunde-bild">${KUNDE_SVG}</span><span>Der Kunde gibt dir:</span><span class="preis-fest" id="preis-fest" hidden></span><span class="kunde-geld">${aufgabe.kunde.map(scheinChip).join('')}</span>`; }
-  else if (art === 'rueckgeld') { bz.hidden = false; bz.innerHTML = `<span>Ich bezahle mit:</span>${scheinChip(aufgabe.bezahlt)}`; }
-  else if (art === 'budget') { bz.hidden = false; bz.innerHTML = `<span>Ich habe:</span>${scheinChip(aufgabe.bezahlt)}`; }
+  else if (art === 'rueckgeld') { bz.hidden = false; bz.innerHTML = `<span>Ich bezahle mit:</span>${geldChips(aufgabe.bezahlt)}`; }
+  else if (art === 'budget') { bz.hidden = false; bz.innerHTML = `<span>Ich habe:</span>${geldChips(aufgabe.bezahlt)}`; }
   else if (art === 'fehlt') { bz.hidden = false; bz.innerHTML = `<span>Ich habe schon:</span>${zerlege(aufgabe.habe).map(scheinChip).join('')}<span>= ${fmt(aufgabe.habe)}</span>`; }
   else { bz.hidden = true; bz.innerHTML = ''; }
   $('hilfe-reihe').hidden = true; $('hilfe-reihe').innerHTML = '';
@@ -2627,6 +2688,7 @@ function zeigeAufgabe() {
   $('schritt-schild').querySelector('.nr').textContent = aufgabe.phase === 'preis' ? '1' : '2';
   $('schritt-foto').querySelector('.nr').textContent = aufgabe.phase === 'preis' ? '2' : '1';
   if (aufgabe.phase === 'preis') { $('schritt-foto').hidden = true; zeigePreisWahl(); }
+  if (aufgabe.probe) zeigeProbe();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   scanNeu();
 }
@@ -2667,7 +2729,7 @@ function bieteHilfe() {
       reihe.innerHTML = aufgabe.art === 'fehlt' ? `<div class="rechenweg"><span class="preis">${fmt(aufgabe.ziel)}</span><span>−</span><span class="preis">${fmt(aufgabe.habe)}</span><span>= ?</span></div>`
         : aufgabe.art === 'anders' ? `<div class="rechenweg"><span>Andere Stücke für</span><span class="preis">${fmt(aufgabe.ohne)}</span></div>`
         : aufgabe.art === 'rueckgeld' && aufgabe.phase !== 'preis'
-        ? `<div class="rechenweg">${aufgabe.verkauf && aufgabe.kunde.length > 1 ? `<span>(</span>${aufgabe.kunde.map(scheinChip).join('<span>+</span>')}<span>)</span>` : scheinChip(aufgabe.bezahlt)}<span>−</span><span>(</span>${teile}<span>)</span><span>= ?</span></div>`
+        ? `<div class="rechenweg">${aufgabe.verkauf && aufgabe.kunde.length > 1 ? `<span>(</span>${aufgabe.kunde.map(scheinChip).join('<span>+</span>')}<span>)</span>` : geldChips(aufgabe.bezahlt)}<span>−</span><span>(</span>${teile}<span>)</span><span>= ?</span></div>`
         : `<div class="rechenweg">${teile}<span>= ?</span></div>`;
       sage(aufgabe.art === 'rueckgeld' && aufgabe.phase !== 'preis' ? `Rechne zuerst alle Preise zusammen. Dann zieh das von ${sprichBetrag(aufgabe.bezahlt)} ab.` : 'Rechne die Preise Schritt für Schritt zusammen.');
       scanNeu();
@@ -2894,18 +2956,21 @@ function erkenneGeld(daten, w, h) {
   });
 }
 async function werteAus(basis) {
+  const fuer = aufgabe, veraltet = () => aufgabe !== fuer || $('spiel').hidden;   // inzwischen „Weiter“ oder Startseite: altes Foto nicht werten
   $('ergebnis').hidden = false; $('lade').hidden = false; $('foto-rahmen').hidden = true;
   $('meldung').innerHTML = ''; $('erkannt').innerHTML = ''; $('knopf-korrektur').hidden = true;
   $('ergebnis').scrollIntoView({ behavior: 'smooth', block: 'start' });
   try {
     const daten = basis.getContext('2d').getImageData(0, 0, basis.width, basis.height);
     const { ergebnis, qualitaet } = await erkenneGeld(daten, basis.width, basis.height);
+    if (veraltet()) return;
     analyse = { basis, objekte: ergebnis.objekte, korrigiert: false, qualitaet };
     versuche++;
     $('lade').hidden = true; $('foto-rahmen').hidden = false; $('knopf-korrektur').hidden = false;
     pruefeGeld(true);
   } catch (e) {
     console.error(e);
+    if (veraltet()) return;
     $('lade').hidden = true;
     $('meldung').innerHTML = meldung(false, 'Das Foto ging nicht.', 'Bitte noch einmal fotografieren.');
   }
@@ -2947,7 +3012,7 @@ function geldHtml(objekte) {
 const QUALITAET = {
   dunkel: ['Das Foto ist zu dunkel.', 'Mach mehr Licht an oder geh näher ans Fenster. Dann noch ein Foto.'],
   unscharf: ['Das Foto ist verwackelt.', 'Halte das Tablet ganz ruhig. Dann noch ein Foto.'],
-  kein_papier: ['Ich sehe kein weißes Blatt.', 'Leg das Geld auf das weiße Blatt und fotografiere von oben.'],
+  kein_papier: ['Das Geld braucht einen hellen Untergrund.', 'Dann noch ein Foto.'],
 };
 
 // Dieselben Stücke (Werte), unabhängig von der Reihenfolge
@@ -2978,8 +3043,8 @@ function pruefeGeld(neu) {
     html = meldung(false, q[0], q[1]); sprich = q[0] + ' ' + q[1];
   } else if (!objekte.length && !unsicher) {
     grund = 'kein Geld erkannt'; zaehlt = false;
-    html = meldung(false, 'Ich sehe kein Geld.', 'Leg das Geld auf ein weißes Blatt und fotografiere von oben.');
-    sprich = 'Ich sehe kein Geld. Leg das Geld auf ein weißes Blatt und fotografiere von oben.';
+    html = meldung(false, 'Ich sehe kein Geld.', 'Das Geld braucht einen hellen Untergrund. Dann mach ein Foto.');
+    sprich = 'Ich sehe kein Geld. Das Geld braucht einen hellen Untergrund. Dann mach ein Foto.';
   } else if (treffer && R.einer > 0 && einer > R.einer) {
     grund = 'zu viele 1-€-Münzen';
     html = meldung(false, rueck ? 'Das Rückgeld stimmt!' : 'Der Betrag stimmt!', `Aber du hast ${einer} Ein-Euro-Münzen. Erlaubt sind höchstens ${R.einer === 1 ? 'eine' : R.einer}. Tausche zwei 1 € gegen ein 2-€-Stück.`);
@@ -2999,7 +3064,7 @@ function pruefeGeld(neu) {
   } else if (treffer) {
     gut = true;
     const satz = genauso ? 'Das ist genau gleich.' : verdeckt ? (rueck ? 'Dein Rückgeld passt genau.' : 'Dein Geld passt genau.') : (rueck ? `Das sind genau ${fmt(soll)} Rückgeld.` : `Das sind genau ${fmt(soll)}.`);
-    html = meldung(true, `Super${name}!`, satz, true);
+    html = meldung(true, `Super${alsHtml(name)}!`, satz, true);
     sprich = `Super${name}! ${verdeckt || genauso ? satz : (rueck ? `Das sind genau ${sprichBetrag(soll)} Rückgeld.` : `Das sind genau ${sprichBetrag(soll)}.`)}`;
   } else if (genauso) {
     const gleichViel = summe === soll;
@@ -3098,9 +3163,10 @@ function zeigeTellerMeldung(html, gut) {
   const m = $('teller-meldung');
   m.className = 'teller-meldung ' + (gut ? 'gut' : 'hm');
   m.innerHTML = html + (gut ? '' : '<button class="grossknopf leise" id="knopf-nochmal" data-scan>Noch einmal</button>');
+  $('ablage-feld').classList.toggle('zaehlen', gut && aufgabe.regeln.schild !== 'aus');
   m.hidden = false;
 }
-function tellerMeldungZu() { if (!geloest) $('teller-meldung').hidden = true; }
+function tellerMeldungZu() { if (!geloest) { $('teller-meldung').hidden = true; $('ablage-feld').classList.remove('zaehlen'); } }
 $('teller-meldung').addEventListener('click', ev => { if (ev.target.closest('#knopf-nochmal')) { tellerMeldungZu(); scanNeu(); } });
 function legeHin(w) {
   if (gesperrt) return;
@@ -3121,15 +3187,15 @@ $('ablage-feld').addEventListener('click', ev => {
 });
 function ueberFeld(x, y) { const r = $('ablage-feld').getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }
 document.addEventListener('pointerdown', ev => {
-  if (E.taster === 'bildschirm') return;
+  if (E.taster === 'bildschirm' || (ziehen && ziehen.aktiv)) return;   // zweiter Finger oder Handballen: das laufende Ziehen geht vor
   const quelle = ev.target.closest('#geldvorrat .vorrat, #ablage-feld .stueck');
   if (!quelle || quelle.disabled || gesperrt) return;
-  ziehen = { quelle, x0: ev.clientX, y0: ev.clientY, aktiv: false, geist: null,
+  ziehen = { finger: ev.pointerId, quelle, x0: ev.clientX, y0: ev.clientY, aktiv: false, geist: null,
              wert: quelle.classList.contains('vorrat') ? +quelle.dataset.wert : abgelegt[+quelle.dataset.index],
              ausFeld: quelle.classList.contains('stueck'), index: +quelle.dataset.index };
 });
 document.addEventListener('pointermove', ev => {
-  if (!ziehen) return;
+  if (!ziehen || ev.pointerId !== ziehen.finger) return;
   if (!ziehen.aktiv) {
     if (Math.hypot(ev.clientX - ziehen.x0, ev.clientY - ziehen.y0) < 10) return;
     ziehen.aktiv = true;
@@ -3142,7 +3208,7 @@ document.addEventListener('pointermove', ev => {
   $('ablage-feld').classList.toggle('drueber', ueberFeld(ev.clientX, ev.clientY));
 }, { passive: false });
 function zieheEnde(ev) {
-  if (!ziehen) return;
+  if (!ziehen || ev.pointerId !== ziehen.finger) return;
   const z = ziehen; ziehen = null;
   $('ablage-feld').classList.remove('drueber');
   if (!z.aktiv) return;              // nur angetippt: das erledigt "click"
@@ -3158,7 +3224,7 @@ document.addEventListener('pointerup', zieheEnde);
 document.addEventListener('pointercancel', zieheEnde);
 $('knopf-leeren').addEventListener('click', () => { kasseLeeren(); scanNeu(); });
 $('knopf-fertig').addEventListener('click', () => {
-  if (gesperrt) return;
+  if (gesperrt || zuSchnell()) return;
   $('ergebnis').hidden = true;   // im Zieh-Modus steht die Rückmeldung auf dem Teller
   if (!abgelegt.length) {
     zeigeTellerMeldung(meldung(false, 'Der Teller ist noch leer.', 'Zieh zuerst Geld auf den Teller.'), false);
@@ -3169,12 +3235,15 @@ $('knopf-fertig').addEventListener('click', () => {
               objekte: abgelegt.map(w => ({ art: istSchein(w) ? 'schein' : 'muenze', wert: w, sicher: true })) };
   versuche++;
   pruefeGeld(true);
+  falschGetippt();   // auch nach „richtig“: der zweite Tipp trifft sonst schon ein Schild
 });
 
-// Korrektur durch die Lehrkraft: Markierungen antippen
+// Korrektur durch die Lehrkraft: Markierungen antippen (Reihenfolge: alles Geld des Ladens, dann weg)
+const korrekturFolge = () => [...L.geld, null];
 $('knopf-korrektur').addEventListener('click', () => {
   korrigieren = !korrigieren;
   $('korrektur-hinweis').hidden = !korrigieren;
+  $('korrektur-hinweis').textContent = `Korrigieren: Auf eine Markierung tippen ändert den Wert (${L.geld.map(fmt).join(' → ')} → weg). Auf eine leere Stelle tippen fügt 1 € hinzu.`;
   $('foto-rahmen').classList.toggle('korrigieren', korrigieren);
   $('knopf-korrektur').textContent = korrigieren ? 'Korrigieren beenden' : 'Erkennung korrigieren';
 });
@@ -3187,7 +3256,7 @@ $('foto').addEventListener('click', ev => {
     const d = Math.hypot(o.x - x, o.y - y);
     if (d < Math.max(o.a, 24) && d < best) { best = d; treffer = o; }
   }
-  const folge = [1, 2, 5, 10, 20, null];
+  const folge = korrekturFolge();
   if (treffer) {
     const i = folge.indexOf(treffer.wert);
     const neu = folge[(i + 1) % folge.length];
@@ -3228,6 +3297,7 @@ function zeigeSchilder(neu = false) {
   box.className = 'schilder' + (R.schild === 'alle' ? ' alle' : '');
   const label = rueck ? 'Rückgeld:' : aufgabe.art === 'fehlt' ? 'Es fehlt:' : aufgabe.art === 'anders' ? 'Betrag:' : 'Gesamt-Preis:';
   box.innerHTML = werte.map(v => `<button class="preisschild" data-scan data-wert="${v}" aria-label="${sprichBetrag(v)}"><small>${label}</small><span>${fmt(v)}</span></button>`).join('');
+  $('schritt-schild').querySelector('.nr').textContent = R.preisZuerst ? '3' : '2';
   $('schild-auftrag').textContent = rueck ? 'Welches Schild passt zum Rückgeld?' : 'Welches Preis-Schild passt?';
   if (neu) { scanNeu(); return; }   // nach einem falschen Tipp: nur neue Schilder, die Meldung bleibt
   $('schild-meldung').innerHTML = '';
@@ -3259,7 +3329,7 @@ function preisGewaehlt(k) {
     sage(`Richtig! Zusammen kostet es ${sprichBetrag(v)}. Jetzt gib mir das Rückgeld.`);
     setTimeout(() => { if (aufgabe && aufgabe.phase === 'rueck' && !geloest) { $('schritt-schild').hidden = true; $('schritt-foto').hidden = false; scanNeu(); } }, 1600);
   } else {
-    versuche++; fehlversuche++; schildFehler++; fehlerArten.push('schildfalsch');
+    versuche++; fehlversuche++; schildFehler++; fehlerArten.push('schildfalsch'); falschGetippt();
     $('schild-meldung').innerHTML = meldung(false, 'Schau noch mal.', 'Rechne die Preise zusammen.');
     sage('Schau noch mal. Rechne die Preise zusammen.');
     zeigePreisWahl(true);   // andere Schilder: Wegstreichen und Durchtippen führt nicht zum Ziel
@@ -3269,6 +3339,7 @@ function preisGewaehlt(k) {
 }
 $('schilder').addEventListener('click', ev => {
   const k = ev.target.closest('.preisschild');
+  if (zuSchnell()) return;
   if (k && aufgabe && aufgabe.phase === 'preis') return preisGewaehlt(k);
   if (!k || !geloest) return;
   const v = +k.dataset.wert, soll = aufgabe.loesung, rueck = aufgabe.art === 'rueckgeld';
@@ -3281,7 +3352,7 @@ $('schilder').addEventListener('click', ev => {
     $('weiter-reihe').hidden = false;
     $('weiter-reihe').scrollIntoView({ behavior: 'smooth', block: 'end' });
   } else {
-    versuche++; fehlversuche++; schildFehler++; fehlerArten.push('schildfalsch');   // Raten zählt als Fehlversuch
+    versuche++; fehlversuche++; schildFehler++; fehlerArten.push('schildfalsch'); falschGetippt();   // Raten zählt als Fehlversuch
     const wo = analyse && analyse.virtuell ? 'auf dem Teller' : 'auf dem Foto';
     // Ab dem 2. falschen Tipp: das gelegte Geld noch einmal zum Zählen zeigen (ohne die Summe zu nennen)
     const zaehlen = schildFehler >= 2 && analyse && analyse.objekte ? `<div class="rechenweg"><span>Dein Geld:</span>${geldHtml(analyse.objekte.filter(o => o.wert !== null))}<span>= ?</span></div>` : '';
@@ -3296,18 +3367,18 @@ $('schilder').addEventListener('click', ev => {
 // Reicht das Geld?
 // ---------------------------------------------------------------------------
 function budgetAntwort(ja) {
-  if (geloest) return;
+  if (geloest || zuSchnell()) return;
   versuche++;
   const richtig = ja === aufgabe.loesung, name = E.name ? `, ${E.name}` : '';
   if (richtig) {
     geloest = true;
-    $('budget-meldung').innerHTML = meldung(true, `Super${name}!`, ja ? 'Das Geld reicht.' : 'Das Geld reicht nicht.', true);
+    $('budget-meldung').innerHTML = meldung(true, `Super${alsHtml(name)}!`, ja ? 'Das Geld reicht.' : 'Das Geld reicht nicht.', true);
     jubel();
     sage(`Super${name}! ${ja ? 'Das Geld reicht.' : 'Das Geld reicht nicht.'}`);
     $('knopf-ja').disabled = true; $('knopf-nein').disabled = true;
     $('weiter-reihe').hidden = false;
   } else {
-    fehlversuche++;
+    fehlversuche++; falschGetippt();
     const t = aufgabe.verkauf ? 'Rechne den Preis und zähle das Geld vom Kunden.' : 'Rechne die Preise zusammen und vergleiche mit deinem Geld.';
     $('budget-meldung').innerHTML = meldung(false, 'Schau noch einmal.', t);
     sage('Schau noch einmal. ' + t);
@@ -3338,7 +3409,7 @@ $('knopf-weiter').addEventListener('click', () => {
     if (leicht) { S.geloest++; S.schwerInFolge = 0; } else S.schwerInFolge++;
     const vor = naechsteStufe(S.nr, 1), zurueck = naechsteStufe(S.nr, -1);
     if (E.steigern && S.geloest >= E.aufstieg && vor) { merkeStufe(E.laden, S.id, false); S = neuS(vor); neueStufe = true; }
-    else if (E.steigern && E.schwierig === 'weiter' && S.versucht >= 12 && vor) { merkeStufe(E.laden, S.id, true); S = neuS(vor); neueStufe = 'weiter'; }
+    else if (E.steigern && E.schwierig === 'weiter' && S.versucht >= Math.max(12, E.aufstieg + 4) && vor) { merkeStufe(E.laden, S.id, true); S = neuS(vor); neueStufe = 'weiter'; }
     else if (E.steigern && E.schwierig === 'zurueck' && S.schwerInFolge >= 3 && zurueck) { S = neuS(zurueck); neueStufe = 'zurueck'; }
     speicher.schreiben(stufenSchluessel(), S);
   } else merkeAufgabe(leicht);
@@ -3351,10 +3422,11 @@ $('knopf-weiter').addEventListener('click', () => {
 });
 // Wechsel erklären. wie: 'auf' (nächste Stufe), 'zurueck', 'start' (Lehrkraft hat die Stufe gesetzt / erster Start),
 // 'wieder' (Kind tippt auf „Neu: …“). Stufen mit zeig: erst erklären, dann vormachen, dann Probeaufgabe.
-let zeigTakt = [], stufeWie = 'auf';
+let zeigTakt = [], karteNr = 1;   // karteNr: Stufe, die gerade erklärt wird (bei einer Wiederholung nicht die aktuelle)
 function zeigeStufenKarte(wie) {
-  stufeWie = wie;
-  const st = STUFEN[S.nr - 1], vorher = wie === 'auf' ? STUFEN[(naechsteStufe(S.nr, -1) || S.nr - 1) - 1] : null;
+  const eigene = wie === 'wieder' && aufgabe && aufgabe.regeln ? STUFEN.findIndex(x => x.id === aufgabe.regeln.stufeId) + 1 : 0;
+  karteNr = eigene || S.nr;
+  const st = STUFEN[karteNr - 1], vorher = wie === 'auf' ? STUFEN[(naechsteStufe(S.nr, -1) || S.nr - 1) - 1] : null;
   const neuesThema = !!vorher && vorher.thema !== st.thema;
   const band = $('dlg-stufe').querySelector('.neu-band');
   let titel = st.titel, text = st.text, sprich;
@@ -3380,7 +3452,7 @@ function zeigeStufenKarte(wie) {
   $('stufe-zeig').hidden = true; $('stufe-probe').hidden = true; $('stufe-text').hidden = false;
   $('knopf-stufe-zeig').hidden = !z; $('knopf-stufe-weg').hidden = !z; $('knopf-stufe-nochmal').hidden = true; $('knopf-stufe-du').hidden = true;
   $('knopf-stufe-ok').hidden = !!z;
-  if (S.erklaeren) { S.erklaeren = false; speicher.schreiben(stufenSchluessel(), S); }
+  if (S.erklaeren && karteNr === S.nr) { S.erklaeren = false; speicher.schreiben(stufenSchluessel(), S); }
   if (!$('dlg-stufe').open) $('dlg-stufe').showModal();
   if (wie === 'auf') jubel(true);
   sage(sprich);
@@ -3388,13 +3460,13 @@ function zeigeStufenKarte(wie) {
 }
 // Vormachen: Sachen mit Preis, dann fällt das Geld Stück für Stück auf den Teller, dazu die Rechnung
 function stufeVormachen() {
-  const z = STUFEN[S.nr - 1].zeig;
+  const z = STUFEN[karteNr - 1].zeig;
   zeigTakt.forEach(clearTimeout); zeigTakt = [];
   const waren = (z.waren || []).map(id => PRODUKTE.find(p => p.id === id)).filter(Boolean);
   $('zeig-waren').innerHTML = waren.map(p => `<span class="zeig-ware"><img src="${bild(p)}" alt=""><span class="preis">${fmt(p.preis)}</span></span>`).join('') +
-    (z.ziel ? `<span class="zeig-bezahlt">${STUFEN[S.nr - 1].art === 'anders' ? 'Lege' : 'Bis'} ${KirmesGeld.bild(z.ziel, z.ziel >= 500 ? 1.7 : 2.6)}${STUFEN[S.nr - 1].art === 'anders' ? ' – ohne dieses Stück' : ''}</span>` : '') +
+    (z.ziel ? `<span class="zeig-bezahlt">${STUFEN[karteNr - 1].art === 'anders' ? 'Lege' : 'Bis'} ${KirmesGeld.bild(z.ziel, z.ziel >= 500 ? 1.7 : 2.6)}${STUFEN[karteNr - 1].art === 'anders' ? ' – ohne dieses Stück' : ''}</span>` : '') +
     (z.habe ? `<span class="zeig-bezahlt">Ich habe ${zerlege(z.habe, [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000]).map(c => KirmesGeld.bild(c, c >= 500 ? 1.4 : 1.9)).join('')}</span>` : '') +
-    (z.bezahlt ? `<span class="zeig-bezahlt">${STUFEN[S.nr - 1].art === 'budget' ? 'Ich habe' : 'Ich bezahle mit'} ${KirmesGeld.bild(z.bezahlt, 1.7)}</span>` : '') +
+    (z.bezahlt ? `<span class="zeig-bezahlt">${STUFEN[karteNr - 1].art === 'budget' ? 'Ich habe' : 'Ich bezahle mit'} ${KirmesGeld.bild(z.bezahlt, 1.7)}</span>` : '') +
     (z.kunde ? `<span class="zeig-bezahlt"><span class="kunde-bild">${KUNDE_SVG}</span>Der Kunde gibt dir ${z.kunde.map(c => KirmesGeld.bild(c, c >= 500 ? 1.4 : 1.9)).join('')}</span>` : '');
   if (z.vorlage) $('zeig-waren').insertAdjacentHTML('beforeend', `<span class="zeig-bezahlt">Lege genauso ${z.vorlage.map(c => KirmesGeld.bild(c, c >= 500 ? 1.4 : 1.9)).join('')}</span>`);
   $('zeig-teller').innerHTML = z.legen.map(c => `<span class="zeig-geld">${KirmesGeld.bild(c, c >= 500 ? 1.9 : 2.4)}</span>`).join('');
@@ -3423,15 +3495,16 @@ function stufeProbe() {
 $('knopf-stufe-zeig').addEventListener('click', stufeVormachen);
 $('knopf-stufe-nochmal').addEventListener('click', stufeVormachen);
 $('knopf-stufe-du').addEventListener('click', stufeProbe);
+$('dlg-stufe').addEventListener('cancel', ev => ev.preventDefault());   // Escape: nicht mitten im Vormachen verschwinden
 $('stufe-chip').addEventListener('click', () => zeigeStufenKarte('wieder'));
 // Überspringen: ohne Vormachen und ohne Probieraufgabe gleich zur Aufgabe
 $('knopf-stufe-weg').addEventListener('click', () => { stoppeTon(); $('stufe-probe').hidden = true; $('knopf-stufe-ok').click(); });
 $('knopf-stufe-ok').addEventListener('click', () => {
   zeigTakt.forEach(clearTimeout); zeigTakt = [];
   // Nach dem Vormachen: Probeaufgabe – zählt nicht, Preise sichtbar, Hilfe an
-  if (!$('stufe-probe').hidden && aufgabe && !geloest && !wunschOffen()) {
-    aufgabe.probe = true; hilfeStufe = 1; zeigeWare();
-    $('ware-titel').insertAdjacentHTML('beforeend', ' <span class="probe-marke">Probieraufgabe</span>');
+  if (!$('stufe-probe').hidden && aufgabe && !geloest && !aufgabe.probe) {
+    aufgabe.probe = true;
+    if (!wunschOffen()) zeigeProbe();   // Wunschzettel: erst aussuchen, dann (zeigeAufgabe)
   }
   $('dlg-stufe').close(); setTimeout(vorlesenAufgabe, 300); scanNeu();
 });
@@ -3675,7 +3748,7 @@ function jubel(gross) {
 // ---------------------------------------------------------------------------
 // Bedienung mit einem Taster: Markierung wandert von Knopf zu Knopf
 // ---------------------------------------------------------------------------
-let scanIndex = -1, scanTimer = null, scanZiel = null;
+let scanIndex = -1, scanTimer = null, scanErst = null, scanZiel = null;
 function lehrkraftOffen() { return $('dlg-lehrkraft').open || $('dlg-code').open || $('dlg-info').open || vorhangLaeuft; }
 function scanZiele() {
   if (lehrkraftOffen()) return [];
@@ -3683,7 +3756,7 @@ function scanZiele() {
   if ($('dlg-stufe').open) return [...$('dlg-stufe').querySelectorAll('[data-scan-dialog]')].filter(el => !el.hidden);
   if (albumOffen) return [...$('album-reiter').querySelectorAll('button'), ...$('album-seiten').querySelectorAll('button:not(:disabled)'), $('knopf-album-zurueck')];
   if (ladenOffen) return [...$('laden-bild').querySelectorAll('.artikel:not(.zu-teuer)'), ...$('zettel').querySelectorAll('.posten, .fertig-ausgesucht'), $('knopf-laden-zurueck')];
-  return [...document.querySelectorAll('[data-scan]')].filter(el => !el.disabled && el.offsetParent !== null && !el.closest('[hidden]'));
+  return [...document.querySelectorAll('[data-scan]')].filter(el => !el.disabled && el.offsetParent !== null && !el.closest('[hidden]') && (el.id !== 'knopf-leeren' || abgelegt.length));
 }
 function scanMarkiere(el) {
   if (scanZiel) scanZiel.classList.remove('scan');
@@ -3698,10 +3771,10 @@ function scanSchritt() {
   scanMarkiere(ziele[scanIndex]);
 }
 function scanNeu() {
-  clearInterval(scanTimer); scanTimer = null;
+  clearInterval(scanTimer); clearTimeout(scanErst); scanTimer = null;
   if (E.taster === 'aus') { scanMarkiere(null); return; }
   scanIndex = -1;
-  setTimeout(scanSchritt, 50);
+  scanErst = setTimeout(scanSchritt, 50);
   scanTimer = setInterval(scanSchritt, E.tempo);
 }
 function scanWaehle() {
@@ -3713,7 +3786,7 @@ function scanWaehle() {
 }
 document.addEventListener('keydown', ev => {
   if (E.taster === 'aus' || lehrkraftOffen()) return;
-  if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); scanWaehle(); }
+  if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); if (!ev.repeat) scanWaehle(); }   // festgehaltener Taster zählt einmal
 }, true);
 document.addEventListener('pointerdown', ev => {
   if (E.taster !== 'bildschirm' || lehrkraftOffen()) return;
@@ -3864,7 +3937,7 @@ $('knopf-csv').addEventListener('click', () => {
     (a.fehler || []).map(f => FEHLERART[f] ? FEHLERART[f][0] : f).join(', ')]; });
   const csv = '﻿' + [kopf, ...zeilen].map(z => z.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a'); a.href = url; a.download = `${id}-auswertung-${new Date().toISOString().slice(0, 10)}.csv`;
+  const a = document.createElement('a'); a.href = url; a.download = `${id}-auswertung-${heute()}.csv`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
 });
 // Lernstand: Übersicht (CSV) und Sicherung (JSON) für alle Läden – ohne den Namen des Kindes
@@ -3873,7 +3946,7 @@ function speichereDatei(inhalt, typ, name) {
   const a = document.createElement('a'); a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-const heute = () => new Date().toISOString().slice(0, 10);
+const heute = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };   // Ortszeit
 $('knopf-lernstand-csv').addEventListener('click', () => {
   const alle = speicher.lesen('aufgaben', []), kopf = ['Laden', 'Thema', 'Stufe', 'Stand', 'aktuelle Stufe', 'Aufgaben', 'ohne Hilfe gelöst', 'Anteil ohne Hilfe', 'zuletzt geübt', 'häufigste Fehlerart'];
   const zeilen = [];
@@ -3887,7 +3960,7 @@ $('knopf-lernstand-csv').addEventListener('click', () => {
         h ? `${FEHLERART[h[0]][0]} (${h[1]}×)` : '']);
     });
     const ohne = eigene.filter(a => !stufeDerAufgabe(LL, a));
-    if (ohne.length) zeilen.push([LL.name, '', 'feste Einstellungen', '', ohne.length, ohne.filter(a => a.leicht).length, '', new Date(Math.max(...ohne.map(a => a.zeit))).toLocaleDateString('de-DE')]);
+    if (ohne.length) zeilen.push([LL.name, '', 'feste Einstellungen', '', '', ohne.length, ohne.filter(a => a.leicht).length, Math.round(100 * ohne.filter(a => a.leicht).length / ohne.length) + ' %', new Date(Math.max(...ohne.map(a => a.zeit))).toLocaleDateString('de-DE'), (h => h ? `${FEHLERART[h[0]][0]} (${h[1]}×)` : '')(fehlerTabelle(ohne).haeufig)]);
   }
   const csv = '﻿' + [[`Lernstand vom ${new Date().toLocaleDateString('de-DE')}`], kopf, ...zeilen].map(z => z.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
   speichereDatei(csv, 'text/csv;charset=utf-8', `lernstand-${heute()}.csv`);
@@ -3942,12 +4015,20 @@ function zeigeSicherungHinweis() {
 $('knopf-lernstand-sichern').addEventListener('click', sichereLernstand);
 $('knopf-sicherung-jetzt').addEventListener('click', sichereLernstand);
 let lernstandNeu = null;
+// Datei prüfen, bevor sie die Daten ersetzt: jeder Eintrag hat die richtige Form
+function lernstandGueltig(daten) {
+  const objekt = v => !!v && typeof v === 'object' && !Array.isArray(v);
+  return objekt(daten) && LERNSTAND_KEYS.every(k => !(k in daten)
+    || (['einstellungen', 'album'].includes(k) || k.startsWith('stufe') ? objekt(daten[k])
+      : Array.isArray(daten[k]) && daten[k].every(x => /^(gemerkt|auslassen)-/.test(k) ? typeof x === 'string' : objekt(x))));
+}
 $('lernstand-datei').addEventListener('change', async ev => {
   const datei = ev.target.files[0]; ev.target.value = '';
   if (!datei) return;
   try {
     const j = JSON.parse(await datei.text());
-    if (!j || j.app !== 'kirmes-kiosk' || j.art !== 'lernstand' || typeof j.daten !== 'object') throw new Error('falsch');
+    if (!j || j.app !== 'kirmes-kiosk' || j.art !== 'lernstand' || !j.daten || typeof j.daten !== 'object') throw new Error('falsch');
+    if (!(Array.isArray(j.kinder) ? j.kinder.length && j.kinder.every(k => k && lernstandGueltig(j.daten[k.id] || {})) : lernstandGueltig(j.daten))) throw new Error('beschädigt');
     lernstandNeu = j;
     const datum = new Date(j.datum).toLocaleDateString('de-DE');
     if (Array.isArray(j.kinder)) {   // ab Version 5: alle Kinder
@@ -3987,16 +4068,16 @@ function zeigeProtokoll() {
   const richtig = liste.filter(e => e.richtig).length;
   $('statistik').innerHTML = liste.length
     ? `<strong>${liste.length} ${liste.length === 1 ? 'Eintrag' : 'Einträge'}</strong><small>${richtig} richtig · ${liste.length - richtig} noch nicht richtig · ${liste.filter(e => e.korrigiert).length} von Hand korrigiert</small>`
-    : '<strong>Noch keine Einträge</strong><small>Hier erscheinen die Aufgaben, die mit Foto gelöst wurden.</small>';
+    : '<strong>Noch keine Einträge</strong><small>Hier erscheinen die letzten Fotos und Antworten.</small>';
   $('protokoll-mehr').hidden = !liste.length;
   $('protokoll').innerHTML = liste.length ? liste.map(e => {
     const d = new Date(e.zeit);
     const wann = d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ', ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-    const zeile3 = e.art === 'budget' ? `Reicht das Geld? · ${e.grund || ''}`
-      : `${LAEDEN[e.laden || 'kirmes'].name} · ${e.art === 'rueckgeld' ? 'Rückgeld' : 'Preis'} ${betragVon(e.laden, e.soll)} · erkannt ${betragVon(e.laden, e.erkannt)} · ${e.versuch}. Versuch${e.grund ? ' · ' + e.grund : ''}${e.korrigiert ? ' · von Hand korrigiert' : ''}`;
-    return `<div class="eintrag">${e.foto ? `<img src="${e.foto}" alt="Foto vom Geld">` : '<span></span>'}<div>
+    const zeile3 = e.art === 'budget' ? `Reicht das Geld? · ${alsHtml(e.grund)}`
+      : `${LAEDEN[e.laden || 'kirmes'].name} · ${{ rueckgeld: 'Rückgeld', fehlt: 'Es fehlt', genauso: 'Lege genauso', anders: 'Betrag anders legen' }[e.art] || 'Preis'} ${betragVon(e.laden, e.soll)} · erkannt ${betragVon(e.laden, e.erkannt)} · ${e.versuch}. Versuch${e.grund ? ' · ' + alsHtml(e.grund) : ''}${e.korrigiert ? ' · von Hand korrigiert' : ''}`;
+    return `<div class="eintrag">${e.foto ? `<img src="${alsHtml(e.foto)}" alt="Foto vom Geld">` : '<span></span>'}<div>
       <div><span class="status ${e.richtig ? 'ok' : 'nein'}">${e.richtig ? 'richtig' : 'noch nicht richtig'}</span> · ${wann}</div>
-      <div>${e.waren.join(', ')}</div><div>${zeile3}</div></div></div>`;
+      <div>${alsHtml((e.waren || []).join(', '))}</div><div>${zeile3}</div></div></div>`;
   }).join('') : '<p class="leer">Noch keine Einträge.</p>';
 }
 // Löschen: Der Knopf wird zur Rückfrage
@@ -4018,7 +4099,7 @@ $('knopf-alles-ja').addEventListener('click', () => {
   frageZeigen('knopf-alles-loeschen', 'alles-frage', false);
   LK.geaendert = LK.neueRunde = false;
   $('dlg-lehrkraft').close();
-  starteRunde();
+  stoppeTon(); zeigeStart();
 });
 
 // ---------------------------------------------------------------------------
@@ -4078,7 +4159,7 @@ function markierungSvg(box, n) {
     ${n > 1 ? `<rect x="${x - 6}" y="${y - 14}" width="40" height="26" rx="13" fill="#2f9e55"/><text x="${x + 14}" y="${y + 5}" text-anchor="middle" class="anzahl">${n}×</text>` : ''}</g>`;
 }
 async function oeffneLaden() {
-  const box = $('laden-bild');
+  const box = $('laden-bild'), fuer = aufgabe;
   try {
     if (box.dataset.laden !== E.laden) {
       box.innerHTML = await holeLadenSvg(E.laden);
@@ -4096,6 +4177,7 @@ async function oeffneLaden() {
       });
     }
   } catch (e) { box.innerHTML = '<p style="padding:20px;font-size:20px">Der Laden kann gerade nicht geladen werden. Bitte einmal mit Internet öffnen.</p>'; box.dataset.laden = ''; }
+  if ($('spiel').hidden || aufgabe !== fuer) return;   // inzwischen weitergegangen (Laden lud langsam)
   box.querySelectorAll('.markierung').forEach(m => m.remove());
   if (!wunschOffen() && markierungZeigen()) for (const [id, n] of einkaufsliste()) {
     const a = box.querySelector(`.artikel[data-id="${id}"]`);
@@ -4254,7 +4336,7 @@ function zeigeAlbumSeite() {
   $('album-seiten').style.setProperty('--f', LAEDEN[albumLaden].farbe);
   const pk = albumPokale(a, albumLaden);
   $('album-pokal').hidden = !pk;
-  $('album-pokal').innerHTML = pk ? `<svg aria-hidden="true"><use href="#pokal"/></svg><div>${pk === 1 ? '1 Pokal' : pk + ' Pokale'}<small>Alle vier Seiten ${pk === 1 ? 'war' : 'waren'} schon voll.</small></div>` : '';
+  $('album-pokal').innerHTML = pk ? `<svg aria-hidden="true"><use href="#pokal"/></svg><div>${pk === 1 ? '1 Pokal' : pk + ' Pokale'}<small>Alle vier Seiten waren schon ${pk === 1 ? 'einmal' : pk + '-mal'} voll.</small></div>` : '';
   const sec = $('album-seite');
   sec.style.setProperty('--f', LAEDEN[albumLaden].farbe); sec.dataset.m = seite;
   let plaetze = '';
@@ -4264,7 +4346,7 @@ function zeigeAlbumSeite() {
     plaetze += `<div class="platz${voll ? ' voll' : ''}${neu ? ' neu' : ''}" style="--dreh:${(i * 37) % 9 - 4}deg"><div class="rahmen">${bild}</div><span>${voll ? name : '&nbsp;'}</span></div>`;
   });
   const med = ['bronze', 'silber', 'gold'].map(m => `<svg style="color:${SEITE_FARBE[m]}" class="${albumZahl(a, albumLaden, m) >= ALBUM_PLAETZE ? '' : 'leer'}" aria-hidden="true"><use href="#medaille"/></svg>`).join('');
-  sec.innerHTML = `<div class="album-seite-kopf"><h2>${LAEDEN[albumLaden].name}-album${seite === 'bunt' ? '' : ' · ' + SEITE_NAME[seite] + '-Seite'}</h2><span class="album-medaillen">${med}</span><span>${n} von ${liste.length} Aufklebern</span></div><div class="plaetze">${plaetze}</div>`;
+  sec.innerHTML = `<div class="album-seite-kopf"><h2>${LAEDEN[albumLaden].name}-Album${seite === 'bunt' ? '' : ' · ' + SEITE_NAME[seite] + '-Seite'}</h2><span class="album-medaillen">${med}</span><span>${n} von ${liste.length} Aufklebern</span></div><div class="plaetze">${plaetze}</div>`;
 }
 function oeffneAlbum(laden) {
   if (!window.AUFKLEBER) return;
@@ -4681,13 +4763,13 @@ function ladenWaehlen(id) {
 }
 $('kind-karten').addEventListener('click', ev => {
   const k = ev.target.closest('[data-kind]'); if (!k) return;
-  kindWechseln(k.dataset.kind); kindGewaehlt = true; zeigeStart();
+  kindWechseln(k.dataset.kind); kindGewaehlt = true; if (linkOffen) linkAnwenden(); zeigeStart();
   sage(startSatz());
 });
 $('knopf-kind').addEventListener('click', () => { kindGewaehlt = false; zeigeStart(); });
 $('laden-karten').addEventListener('click', ev => { const k = ev.target.closest('[data-laden]'); if (k) ladenWaehlen(k.dataset.laden); });
 $('knopf-zuletzt').addEventListener('click', () => ladenWaehlen(E.laden));
-$('knopf-anderer-laden').addEventListener('click', zeigeStart);
+$('knopf-anderer-laden').addEventListener('click', () => { stoppeTon(); zeigeStart(); });
 
 // Kinder verwalten (Lehrkraft-Bereich, Abschnitt 9)
 function zeichneKinder() {
