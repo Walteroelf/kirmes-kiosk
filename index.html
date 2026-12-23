@@ -1499,7 +1499,7 @@ body.im-spiel .stufe-chip { min-width: 0; flex-shrink: 1; }
               <div class="lk-chips" data-key="steigern"><button data-wert="1">Steigert sich</button><button data-wert="0">Bleibt auf der Stufe</button></div>
             </div>
             <div class="lk-zeile wahl" data-wenn="steigern">
-              <span class="lk-text"><strong>Nächste Stufe nach</strong><small>Es zählen nur Aufgaben ohne Hilfe und mit höchstens 2 Fotos.</small></span>
+              <span class="lk-text"><strong>Nächste Stufe nach</strong><small>Es zählen nur Aufgaben ohne Hilfe und mit höchstens 2 Versuchen. Bei „Reicht das Geld?“ zählt nur der erste Versuch.</small></span>
               <div class="lk-chips" data-key="aufstieg"><button data-wert="5">5 Aufgaben</button><button data-wert="8">8 Aufgaben</button><button data-wert="10">10 Aufgaben</button><button data-wert="15">15 Aufgaben</button></div>
             </div>
             <div class="lk-zeile wahl" data-wenn="steigern">
@@ -1763,7 +1763,7 @@ body.im-spiel .stufe-chip { min-width: 0; flex-shrink: 1; }
           <h4>Link für TaskCards oder QR-Code</h4>
           <div class="lk-karte">
             <div class="lk-zeile wahl">
-              <span class="lk-text"><small>Öffnet die App direkt mit diesen Einstellungen. Der Name ist nicht enthalten.</small></span>
+              <span class="lk-text"><small>Öffnet die App direkt mit diesen Einstellungen. Die Stufe gilt beim ersten Öffnen, danach macht das Kind dort weiter, wo es steht. Der Name ist nicht enthalten.</small></span>
               <div class="lk-link"><code id="link-text"></code><button class="lk-knopf" id="knopf-link">Kopieren</button></div>
             </div>
           </div>
@@ -1840,7 +1840,7 @@ body.im-spiel .stufe-chip { min-width: 0; flex-shrink: 1; }
 <script src="symbole.js"></script>
 <script>
 'use strict';
-const VERSION = '5.8.1';
+const VERSION = '5.8.2';
 const STAND = '23.12.2026';
 
 // ---------------------------------------------------------------------------
@@ -2331,11 +2331,16 @@ function kindWechseln(id) {
   ladenSetzen(E.laden);
   if (typeof zeigeLaden === 'function') { zeigeLaden(); zeigeStumm(); }
 }
-// Link: st=<Kennung> (neu) oder stufe=<1–8> (bisherige Nummerierung). Ist das Kind schon auf dieser Stufe, bleibt sein Fortschritt.
+// Link: st=<Kennung> (neu) oder stufe=<1–8> (bisherige Nummerierung). 
+// Die Stufe gilt beim ersten Öffnen eines Links; danach bleibt das Kind dort, wo es inzwischen ist („stufe-link“ merkt sich je Laden die Stufe des Links).
 function linkStufe() {
   const q = new URLSearchParams(location.search), i = STUFEN.findIndex(x => x.id === q.get('st'));
   const nr = i >= 0 ? i + 1 : q.has('stufe') ? stufeIndex(L, { nr: clamp(+q.get('stufe'), 1, 8) }) : 0;
-  if (nr && S.nr !== nr) S = neuS(nr);
+  if (!nr) return;
+  const schon = speicher.lesen('stufe-link', {}), ziel = STUFEN[nr - 1].id;
+  if (schon[E.laden] === ziel) return;
+  speicher.schreiben('stufe-link', Object.assign({}, schon, { [E.laden]: ziel }));
+  if (S.nr !== nr) S = neuS(nr);
 }
 if (!linkOffen) linkStufe();
 function linkAnwenden() {
@@ -3394,7 +3399,8 @@ $('knopf-nein').addEventListener('click', () => budgetAntwort(false));
 // Runde, Stufen
 // ---------------------------------------------------------------------------
 $('knopf-weiter').addEventListener('click', () => {
-  const leicht = versuche <= 2 && hilfeStufe === 0;
+  // „Ohne Hilfe gelöst“: höchstens 2 Versuche; bei Ja/Nein nur der erste (der zweite wäre immer richtig)
+  const leicht = versuche <= (aufgabe.art === 'budget' ? 1 : 2) && hilfeStufe === 0;
   runde.ergebnisse.push({ versuche, leicht: leicht || !!aufgabe.probe });
   let neueStufe = false;
   if (aufgabe.probe) { /* Probeaufgabe nach einem Wechsel: zählt nicht */ }
@@ -3907,7 +3913,7 @@ function zeigeBericht() {
   const schwer = nachBereich.filter(z => z.n >= 3 && z.leicht / z.n < 0.6).map(z => z.name);
   const tage = new Set(liste.map(a => new Date(a.zeit).toDateString())).size;
   const stufen = liste.map(a => stufeDerAufgabe(LL, a)).filter(Boolean);
-  let text = `<strong>${LL.name}:</strong> ${liste.length} Aufgaben an ${tage} ${tage === 1 ? 'Tag' : 'Tagen'}, davon ${pz} % ohne Hilfe gelöst (höchstens 2 Fotos).`;
+  let text = `<strong>${LL.name}:</strong> ${liste.length} Aufgaben an ${tage} ${tage === 1 ? 'Tag' : 'Tagen'}, davon ${pz} % ohne Hilfe gelöst (höchstens 2 Versuche).`;
   const zuletzt = stufen[stufen.length - 1];
   if (zuletzt) text += ` Zuletzt geübt: ${LL.themen[zuletzt.thema]} – „${zuletzt.titel}“.`;
   if (sicher.length) text += ` Sicher: ${sicher.join(', ')}.`;
@@ -3925,7 +3931,7 @@ function zeigeBericht() {
       .sort((a, b) => { const i = n => LL.stufen.findIndex(st => stufenName(LL, st) === n); return i(a.name) - i(b.name); })) +
     tabelle('Betrag', nachBereich) +
     tabelle('Anzahl Sachen', gruppiere(liste, a => `${a.anzahl} ${a.anzahl === 1 ? 'Sache' : 'Sachen'}`).sort((a, b) => a.name.localeCompare(b.name, 'de', { numeric: true }))) +
-    `</details><p class="fuss">Stand ${new Date().toLocaleDateString('de-DE')} · Kirmes-Kiosk ${VERSION}. „Ohne Hilfe gelöst“: mit höchstens 2 Fotos bzw. Antworten und ohne die Hilfe-Knöpfe.</p>`;
+    `</details><p class="fuss">Stand ${new Date().toLocaleDateString('de-DE')} · Kirmes-Kiosk ${VERSION}. „Ohne Hilfe gelöst“: mit höchstens 2 Versuchen (bei „Reicht das Geld?“ gleich beim ersten) und ohne die Hilfe-Knöpfe.</p>`;
 }
 // Drucken: alle Tabellen aufgeklappt
 $('knopf-drucken').addEventListener('click', () => { zeigeBericht(); $('bericht').querySelectorAll('details').forEach(d => { d.open = true; }); window.print(); });
@@ -3974,7 +3980,7 @@ function zeigeLernstand() {
       <small>${eigene.length ? `${eigene.length} Aufgaben · ${Math.round(100 * ok / eigene.length)} % ohne Hilfe · zuletzt ${zuletzt}` : 'noch nicht geübt'}${(z => z ? ' · ' + z : '')(['sicher', 'aufbau', 'schwierig', 'ausgelassen'].map(k => [k, Object.values(stufenStand(id)).filter(v => v === k).length]).filter(([, n]) => n).map(([k, n]) => `${n} ${STAND_NAME[k]}`).join(', '))}</small></span></div></div>`;
   }).join('');
 }
-const LERNSTAND_KEYS = ['einstellungen', 'stufe', 'stufe-spielwaren', 'stufe-baeckerei', 'aufgaben', 'protokoll', 'album',
+const LERNSTAND_KEYS = ['einstellungen', 'stufe', 'stufe-spielwaren', 'stufe-baeckerei', 'stufe-link', 'aufgaben', 'protokoll', 'album',
   'gemerkt-kirmes', 'gemerkt-baeckerei', 'gemerkt-spielwaren', 'auslassen-kirmes', 'auslassen-baeckerei', 'auslassen-spielwaren'];
 // Lernstand eines Kindes (ohne Namen und ohne Vorschaubilder)
 function lernstandVon(id) {

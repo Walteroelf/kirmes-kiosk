@@ -245,10 +245,10 @@ T.daten = async () => {
   X(`speichereDatei = i => { window.datei = i; }; sichereLernstand();`);
   const d = X('datei'); pruefe('Sicherung enthält keinen Namen', !d.includes('Test'));
   X(`speicher.schreiben('album', {}); speicher.schreiben('stufe', null); { const f = new File([datei], 'a.json'), t = new DataTransfer(); t.items.add(f); $('lernstand-datei').files = t.files; $('lernstand-datei').dispatchEvent(new Event('change')); }`);
-  await warte(200); X(`$('knopf-lernstand-ja').click()`);
+  for (let i = 0; i < 100 && X(`$('lernstand-frage').hidden`); i++) await warte(50); X(`$('knopf-lernstand-ja').click()`);
   pruefe('Sicherung laden stellt Album, Stufe und Name wieder her', X(`speicher.lesen('album', {})['kirmes-bronze'] === 3 && S.id === 'k-2-1' && S.geloest === 4 && E.name === 'Test'`));
   X(`{ const f = new File([JSON.stringify({ app: 'kirmes-kiosk', art: 'lernstand', datum: 'x', kinder: [{ id: 'p1' }], daten: { p1: { aufgaben: 'kaputt', album: 5, protokoll: {} } } })], 'a.json'), t = new DataTransfer(); t.items.add(f); $('lernstand-datei').files = t.files; $('lernstand-datei').dispatchEvent(new Event('change')); }`);
-  await warte(200);
+  for (let i = 0; i < 100 && X(`$('lernstand-frage').hidden && $('lernstand-meldung').textContent === ''`); i++) await warte(50);
   pruefe('Beschädigte Sicherungsdatei wird abgelehnt', X(`$('lernstand-frage').hidden && $('lernstand-meldung').textContent !== ''`));
   // Link bei mehreren Kindern
   const zwei = { kinder: [{ id: 'p1', symbol: 'x' }, { id: 'p2', symbol: 'y' }], kind: 'p1', stufe: { nr: 9, id: 'k-2-2', geloest: 5 }, 'p2-stufe': { nr: 9, id: 'k-2-4', geloest: 6 } };
@@ -260,6 +260,22 @@ T.daten = async () => {
   // Gleicher Link jeden Tag: Fortschritt in der Stufe bleibt
   X = await app('?st=k-3-1', { stufe: { nr: 14, id: 'k-3-1', geloest: 6, versucht: 7, schwerInFolge: 0, neuNoch: 0 } });
   pruefe('Link auf die aktuelle Stufe setzt den Fortschritt nicht auf 0', X('S.geloest') === 6, 'gelöst: ' + X('S.geloest'));
+  // Link mit fester Stufe: gilt beim ersten Öffnen, danach zählt der Fortschritt des Kindes
+  X = await app('?st=k-3-1', { stufe: { nr: 9, id: 'k-2-1', geloest: 2 } });
+  pruefe('Link setzt die Stufe beim ersten Öffnen', X('S.id') === 'k-3-1', X('S.id'));
+  X(`S = neuS(naechsteStufe(S.nr)); speicher.schreiben(stufenSchluessel(), S);`);
+  X = await oeffne('?st=k-3-1');
+  pruefe('Derselbe Link wirft ein weiter gekommenes Kind nicht zurück', X('S.id') === 'k-3-2', X('S.id'));
+  X = await oeffne('?st=k-1-1');
+  pruefe('Ein anderer Link setzt die Stufe wieder', X('S.id') === 'k-1-1', X('S.id'));
+  // „Reicht das Geld?“: nur der erste Versuch zählt als „ohne Hilfe gelöst“; Geld legen: weiter bis zu 2 Versuche
+  for (const [sid, falsch, soll] of [['k-5-4', 0, true], ['k-5-4', 1, false], ['k-6-1', 1, false], ['k-2-1', 1, true], ['k-2-1', 2, false]]) {
+    X = await app('?start=0', { einstellungen: { geld: 'ziehen', wunsch: false }, stufe: { nr: 1, id: sid, geloest: 0, schwerInFolge: 0, versucht: 0, erklaeren: false, neuNoch: 0 } });
+    X(`for (let i = 0; i < ${falsch}; i++) { tippSperre = 0; if (aufgabe.art === 'budget') budgetAntwort(!aufgabe.loesung); else { kasseLeeren(); legeHin(1); if (aufgabe.loesung === 1) legeHin(1); $('knopf-fertig').click(); } }
+       tippSperre = 0; if (aufgabe.art === 'budget') budgetAntwort(aufgabe.loesung); else { kasseLeeren(); zerlege(aufgabe.loesung).forEach(legeHin); $('knopf-fertig').click(); } $('knopf-weiter').click();`);
+    const l = X(`speicher.lesen('aufgaben', [])[0].leicht`);
+    pruefe(`${sid === 'k-2-1' ? 'Geld legen' : 'Reicht das Geld? (' + sid + ')'}: ${falsch}× falsch, dann richtig = ${soll ? 'ohne Hilfe gelöst' : 'nicht als „ohne Hilfe“ gezählt'}`, l === soll, String(l));
+  }
   // Alle Schalter im Lehrkraft-Bereich
   X = await app('?start=0', { einstellungen: { geld: 'ziehen' } });
   fehler = [];
